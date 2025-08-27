@@ -1,0 +1,108 @@
+# LLM 服务配置文件
+# 支持的 LLM 服务提供商配置
+
+services:
+  # DeepSeek API 配置
+  deepseek:
+    name: "DeepSeek"
+    base_url: "https://api.deepseek.com"
+    api_key: "your_deepseek_api_key_here"
+    model: "deepseek-chat"
+    max_tokens: 4096
+    temperature: 0.7
+    enabled: true
+    headers:
+      Content-Type: "application/json"
+      Authorization: "Bearer {api_key}"
+    endpoints:
+      chat: "/v1/chat/completions"
+      models: "/v1/models"
+
+  # Kimi (月之暗面) API 配置
+  kimi:
+    name: "Kimi"
+    base_url: "https://api.moonshot.cn"
+    api_key: "your_kimi_api_key_here"
+    model: "moonshot-v1-8k"
+    max_tokens: 8192
+    temperature: 0.7
+    enabled: true
+    headers:
+      Content-Type: "application/json"
+      Authorization: "Bearer {api_key}"
+    endpoints:
+      chat: "/v1/chat/completions"
+      models: "/v1/models"
+
+  # OpenAI ChatGPT API 配置
+  openai:
+    name: "OpenAI ChatGPT"
+    base_url: "https://api.openai.com"
+    api_key: "your_openai_api_key_here"
+    model: "gpt-3.5-turbo"
+    max_tokens: 4096
+    temperature: 0.7
+    enabled: true
+    headers:
+      Content-Type: "application/json"
+      Authorization: "Bearer {api_key}"
+    endpoints:
+      chat: "/v1/chat/completions"
+      models: "/v1/models"
+
+  # 通义千问 API 配置
+  qwen:
+    name: "通义千问"
+    base_url: "https://dashscope.aliyuncs.com"
+    api_key: "your_qwen_api_key_here"
+    model: "qwen-turbo"
+    max_tokens: 2000
+    temperature: 0.7
+    enabled: false
+    headers:
+      Content-Type: "application/json"
+      Authorization: "Bearer {api_key}"
+    endpoints:
+      chat: "/compatible-mode/v1/chat/completions"
+      models: "/compatible-mode/v1/models"
+
+  # 智谱AI GLM API 配置
+  zhipu:
+    name: "智谱AI"
+    base_url: "https://open.bigmodel.cn"
+    api_key: "your_zhipu_api_key_here"
+    model: "glm-4"
+    max_tokens: 2048
+    temperature: 0.7
+    enabled: false
+    headers:
+      Content-Type: "application/json"
+      Authorization: "Bearer {api_key}"
+    endpoints:
+      chat: "/api/paas/v4/chat/completions"
+      models: "/api/paas/v4/models"
+
+# 默认路由配置
+routing:
+  # 默认服务（当未指定服务时使用）
+  default_service: "deepseek"
+  
+  # 负载均衡策略：round_robin, random, performance
+  load_balancing: "round_robin"
+  
+  # 失败重试配置
+  retry:
+    max_attempts: 3
+    delay_seconds: 1
+    backoff_factor: 2
+
+# 监控和限制配置
+limits:
+  # 请求速率限制（每分钟）
+  requests_per_minute: 60
+  
+  # 单个请求最大token数
+  max_request_tokens: 4096
+  
+  # 请求超时时间（秒）
+  request_timeout: 30

@@ -1,0 +1,29 @@
+# LLM Gateway - 依赖包列表
+# Flask 相关
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# HTTP 请求库
+requests==2.31.0
+
+# Redis 客户端
+redis==5.0.1
+
+# JSON 配置文件处理
+PyYAML==6.0.1
+
+# 日志处理
+colorlog==6.7.0
+
+# 环境变量处理
+python-dotenv==1.0.0
+
+# 时间处理
+python-dateutil==2.8.2
+
+# 异步支持（未来扩展）
+aiohttp==3.9.1
+asyncio-throttle==1.0.2
+
+# 性能监控（可选）
+psutil==5.9.6
